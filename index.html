@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYRO DEPT.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident streetwear label, quiet and heavy at once.
+   IDEA: a varsity athletic department's equipment room — numbered issue, tags, arched lettering.
+   PICTURE: the real garments, full-bleed, with the back arch as the hero.
+   COLOUR and TYPE: black field, white, concrete grey #9a9a9a, varsity navy #1d2b57 as the one accent; Graduate + Archivo.
+   LAYOUT: full-width bands, product grid, gallery-scroll product page, hash-routed views. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f0);--card:light-dark(#e6e6e3,#161616);--mute:light-dark(#5c5c5c,#9a9a9a);--line:light-dark(#d2d2ce,#2a2a2a);--navy:#1d2b57;--acc:light-dark(#1d2b57,#aab6e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Graduate,Archivo,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:2px solid currentColor;background:none;color:inherit;font-weight:700;text-decoration:none;letter-spacing:.02em}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.price{white-space:nowrap;font-weight:700}.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:#0c0c0c;color:#f2f2f0;text-align:center;font-size:13px;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.04em}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;font-weight:500;border-bottom:2px solid transparent}
+.links a.cur{border-color:var(--ink)}
+.bag{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:inherit}
+.bag svg{width:22px;height:22px}
+</style>
+<div class="bar">Online shop opening soon — browse the first drop now</div>
+<header><nav class="nav">
+  <a class="logo" href="#home" aria-label="ZYRO DEPT. home"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M7 5h21l-2 5-13 12h12l-2 5H4l2-5 13-12H5z"/></svg>ZYRO DEPT.</a>
+  <div class="links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#size-guide">Size guide</a><a href="#about">About</a></div>
+  <button class="bag" id="bagBtn" aria-label="Bag (coming soon)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button>
+</nav></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<style>
+.hero{position:relative;background:#0c0c0c;color:#f2f2f0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(78vh,720px)}
+.hero .pic{position:relative;overflow:hidden;background:#e4e4e2}
+.hero .pic img{transition:transform 1.2s ease}.hero:hover .pic img{transform:scale(1.03)}
+.hero .txt{grid-column:1/-1;position:absolute;inset:auto 0 0 0;padding:clamp(24px,4vw,56px) max(5vw,16px);background:linear-gradient(transparent,rgba(0,0,0,.82));display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(44px,8vw,104px)}.hero p{margin:10px 0 0;max-width:46ch;color:#cfcfcf}
+.hero .btn{color:#f2f2f0}.hero .btn.solid{background:#f2f2f0;color:#0c0c0c;border-color:#f2f2f0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.strip div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}.strip div:last-child{border:0}
+.strip b{display:block;font-size:17px}.strip span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.hero{grid-template-columns:1fr;min-height:0}.hero .pic{aspect-ratio:1}.hero .pic+.pic{display:none}.hero .txt{position:static;background:#0c0c0c}.strip{grid-template-columns:1fr}.strip div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<div class="hero">
+  <div class="pic"><img src="img/blk-back.jpg" alt="Black oversized tee, back view with grey arched ZYRO DEPT print"></div>
+  <div class="pic"><img src="img/wht-back.jpg" alt="White oversized tee, back view with navy arched ZYRO DEPT print"></div>
+  <div class="txt">
+    <div><h1>Drop 001</h1><p>The Department Tee. Heavyweight, boxy, cut wide through the shoulder, with the arch across the back.</p></div>
+    <div class="cta"><a class="btn solid" href="#shop">Browse the drop</a><a class="btn" href="#about">The label</a></div>
+  </div>
+</div>
+<div class="strip">
+  <div><b>Heavyweight cotton</b><span>Dense knit that holds its shape</span></div>
+  <div><b>Boxy oversized fit</b><span>Dropped shoulder, cropped length</span></div>
+  <div><b>Woven neck label</b><span>Printed sizing, no itchy tag</span></div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.card{text-decoration:none;display:block}
+.card .ph{position:relative;aspect-ratio:1;background:#e4e4e2;overflow:hidden}
+.card .ph img{position:absolute;inset:0;transition:opacity .35s}.card .ph img.alt{opacity:0}
+.card:hover .ph img.alt,.card:focus-visible .ph img.alt{opacity:1}
+.card .tag{position:absolute;top:12px;left:12px;background:#0c0c0c;color:#f2f2f0;font-size:13px;font-weight:700;padding:4px 10px}
+.card .meta{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 2px;font-weight:700}
+.card .sub{color:var(--mute);font-size:14px;padding:0 2px}
+.dots{display:flex;gap:6px;padding:8px 2px}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band"><div class="wrap">
+  <div class="head"><h2>The first drop</h2><a href="#shop">View all</a></div>
+  <div class="grid" id="homeGrid"></div>
+</div></section>
+
+<style>
+.det{background:#0c0c0c;color:#f2f2f0}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;aspect-ratio:2.2}
+.mosaic figure{margin:0;position:relative;overflow:hidden}.mosaic figure:first-child{grid-row:span 2}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;background:rgba(12,12,12,.8);color:#f2f2f0;font-size:13px;padding:4px 10px}
+.det p{color:#bdbdbd;max-width:60ch}
+@media(max-width:700px){.mosaic{grid-template-columns:1fr 1fr;aspect-ratio:auto}.mosaic figure{aspect-ratio:1}.mosaic figure:first-child{grid-column:span 2;grid-row:auto}}
+</style>
+<section class="band det"><div class="wrap">
+  <h2>In the details</h2>
+  <p>Arched collegiate lettering across the back, a compact wordmark on the chest, and a woven Z label inside every neck.</p>
+  <a class="btn" href="#gallery" style="color:#f2f2f0">See every photo</a>
+  <div class="mosaic">
+    <figure><img src="img/wht-backlogo.jpg" alt="Navy arched back print close-up"><figcaption>Back arch print</figcaption></figure>
+    <figure><img src="img/blk-logo.jpg" alt="Grey chest wordmark on black"><figcaption>Chest wordmark</figcaption></figure>
+    <figure><img src="img/blk-label.jpg" alt="Woven ZYRO DEPT. neck label, size XL"><figcaption>Woven label</figcaption></figure>
+    <figure><img src="img/wht-logo.jpg" alt="Navy chest wordmark on white"><figcaption>Navy on white</figcaption></figure>
+    <figure><img src="img/blk-fabric.jpg" alt="Black cotton fabric texture"><figcaption>The knit</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1 1 220px;min-height:48px;padding:0 14px;font:16px Archivo,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.news{grid-template-columns:1fr}}
+</style>
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap news">
+  <div><h2>Be first when the shop opens</h2><p style="color:var(--mute)">Leave your email and we'll let you know when ordering goes live.</p></div>
+  <div><form id="newsForm"><label for="em" class="note" style="flex-basis:100%">Email address</label><input id="em" type="email" required placeholder="you@example.com"><button class="btn solid">Notify me</button></form><p class="note" id="newsMsg" aria-live="polite"></p></div>
+</div></section>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:inherit;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="band"><div class="wrap">
+  <h2>Shop all</h2><p style="color:var(--mute);margin:8px 0 0">Browsing only for now — ordering opens soon.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="shopGrid"></div>
+</div></div>
+</section>
+
+<!-- PRODUCT -->
+<section class="view" id="v-product">
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#e4e4e2;aspect-ratio:1;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:start}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs button{padding:0;border:2px solid transparent;aspect-ratio:1;background:#e4e4e2;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.galwrap{position:relative}.arw{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;background:rgba(12,12,12,.75);color:#fff;font-size:20px}
+.arw.p{left:10px}.arw.n{right:10px}
+.info{position:sticky;top:88px}.info h1{font-size:clamp(30px,4vw,44px)}
+.info .price{font-size:22px;display:block;margin:12px 0 22px}
+.lab{font-weight:700;margin:20px 0 8px;display:flex;justify-content:space-between}
+.sw{display:flex;gap:10px}.sw a{width:44px;height:44px;border-radius:50%;border:1px solid var(--mute);outline-offset:3px}
+.sw a[aria-current=true]{outline:2px solid var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sizes button{min-height:48px;border:1px solid var(--line);background:none;color:inherit;font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{width:100%;margin-top:22px}.add[disabled]{opacity:.55;cursor:not-allowed}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;min-height:28px}details ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:18px}
+@media(max-width:800px){.pd{grid-template-columns:1fr}.info{position:static}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="crumbs"><a href="#shop">Shop</a> / <span id="crumb"></span></div>
+  <div class="pd">
+    <div><div class="galwrap"><div class="gal" id="gal" tabindex="0" aria-label="Product photos"></div><button class="arw p" id="prev" aria-label="Previous photo">‹</button><button class="arw n" id="next" aria-label="Next photo">›</button></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="info">
+      <h1 id="pName"></h1><span class="price" id="pPrice"></span>
+      <p id="pDesc" style="margin:0"></p>
+      <div class="lab"><span>Colour: <span id="pCol" style="font-weight:400"></span></span></div>
+      <div class="sw" id="pSw"></div>
+      <div class="lab"><span>Size</span><a href="#size-guide" style="font-weight:400;font-size:14px">Size guide</a></div>
+      <div class="sizes" id="pSizes"></div>
+      <button class="btn solid add" disabled>Add to bag — coming soon</button>
+      <p class="note">Ordering isn't open yet.</p>
+      <details open><summary>Details</summary><ul id="pFeat"></ul></details>
+      <details><summary>Fit</summary><ul><li>Oversized, boxy cut with dropped shoulders</li><li>Take your usual size for the intended fit, one down for a closer fit</li></ul></details>
+      <details><summary>Care</summary><ul><li>Machine wash cold, inside out</li><li>Do not iron directly on the print</li><li>Hang or tumble dry low</li></ul></details>
+    </div>
+  </div>
+</div></div>
+<div class="band" style="border-top:1px solid var(--line)"><div class="wrap"><h2>You may also like</h2><div class="grid" id="related"></div></div></div>
+</section>
+
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+<style>
+.gset{margin-top:36px}.gset h3{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.gitem{position:relative;aspect-ratio:1;padding:0;border:0;background:#e4e4e2;overflow:hidden;cursor:zoom-in}
+.gitem img{transition:transform .5s}.gitem:hover img{transform:scale(1.04)}
+.gitem span{position:absolute;left:10px;bottom:10px;background:rgba(12,12,12,.8);color:#f2f2f0;font-size:13px;padding:4px 10px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:56px 64px}
+.lb.on{display:flex}.lb figure{margin:0;max-width:min(88vh,100%);width:100%;color:#f2f2f0;text-align:center}
+.lb img{aspect-ratio:1;object-fit:contain;background:#e4e4e2}.lb figcaption{margin-top:12px;font-size:15px}
+.lb button{position:absolute;width:48px;height:48px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
+.lb .x{top:12px;right:12px}.lb .lp{left:10px;top:calc(50% - 24px)}.lb .ln{right:10px;top:calc(50% - 24px)}
+@media(max-width:600px){.ggrid{grid-template-columns:1fr 1fr}.lb{padding:64px 8px}}
+</style>
+<div class="band"><div class="wrap">
+  <h2>Gallery</h2><p style="color:var(--mute);margin:8px 0 0">Every photo of the Department Tee, in both colours. Tap any photo to view it large.</p>
+  <div class="filters" id="gFilters"></div>
+  <div id="gSets"></div>
+</div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lbX" aria-label="Close">×</button><button class="lp" id="lbP" aria-label="Previous photo">‹</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button class="ln" id="lbN" aria-label="Next photo">›</button></div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section class="view" id="v-size-guide">
+<style>
+table{border-collapse:collapse;width:100%;margin-top:24px;font-variant-numeric:tabular-nums}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--mute);font-weight:500}tbody td:first-child{font-weight:800}
+.hint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.hint div{background:var(--card);padding:22px}
+@media(max-width:600px){.hint{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap" style="max-width:860px">
+  <h2>Size guide</h2><p style="color:var(--mute)">Garment measurements laid flat, in centimetres. The tee is cut oversized, so these run larger than a regular tee.</p>
+  <div class="scroll"><table><thead><tr><th>Size</th><th>Chest width</th><th>Body length</th><th>Sleeve length</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+  <p class="note">Sample measurements — replace with your final tech-pack numbers.</p>
+  <div class="hint"><div><b>How to measure</b><p style="margin:8px 0 0;color:var(--mute)">Lay a favourite tee flat. Measure armpit to armpit for chest, and from the high shoulder point to the hem for length. Compare with the table.</p></div><div><b>Between sizes?</b><p style="margin:8px 0 0;color:var(--mute)">Go with your usual size for the intended boxy look, or size down for a closer fit.</p></div></div>
+</div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab .ph{aspect-ratio:1;background:#e4e4e2}.ab p{color:var(--mute);max-width:56ch}
+@media(max-width:700px){.ab{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap ab">
+  <div class="ph"><img src="img/wht-label.jpg" alt="ZYRO DEPT. woven neck label on a white tee"></div>
+  <div>
+    <h2>The department</h2>
+    <p>ZYRO DEPT. makes everyday uniforms: heavyweight basics with athletic-department lettering, cut boxy and built to be worn hard.</p>
+    <p>Drop 001 is the Department Tee in black and white. More pieces are on the way, and the online shop opens soon.</p>
+    <a class="btn solid" href="#shop" style="margin-top:12px">Browse the drop</a>
+  </div>
+</div></div>
+</section>
+</main>
+
+<style>
+footer{background:#0c0c0c;color:#bdbdbd;padding:clamp(32px,4vw,56px) max(5vw,16px) 24px}
+.fwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:28px}
+footer b{color:#f2f2f0;display:block;margin-bottom:10px}footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+.word{font-family:Graduate,serif;font-size:clamp(40px,7vw,88px);color:#f2f2f0;line-height:1;margin:40px auto 0;max-width:1240px;border-top:1px solid #2a2a2a;padding-top:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;font-weight:700;transition:transform .3s,opacity .3s;opacity:0;pointer-events:none;z-index:50;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:700px){.fwrap{grid-template-columns:1fr 1fr}.fwrap>div:first-child{grid-column:span 2}}
+</style>
+<footer>
+  <div class="fwrap">
+    <div><b>ZYRO DEPT.</b><p style="margin:0;max-width:36ch">Heavyweight basics with athletic-department lettering.</p></div>
+    <div><b>Shop</b><a href="#shop">All products</a><a href="#gallery">Gallery</a><a href="#product-dept-tee-black">Tee — Black</a><a href="#product-dept-tee-white">Tee — White</a></div>
+    <div><b>Help</b><a href="#size-guide">Size guide</a><a href="#about">About</a></div>
+    <div><b>Follow</b><a href="https://www.instagram.com/zyro.dept/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596830360829" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="word">ZYRO DEPT.</div>
+  <p class="note" style="max-width:1240px;margin:16px auto 0;color:#8a8a8a">© 2026 ZYRO DEPT. All rights reserved.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Product catalogue — later this can come from your backend API */
+const SIZES=['S','M','L','XL','XXL'];
+const PRODUCTS=[
+ {id:'dept-tee-black',name:'Department Tee',colour:'Black',hex:'#0c0c0c',price:699,tag:'New',
+  desc:'Boxy heavyweight tee in black with a grey arched ZYRO DEPT print across the back and a compact chest wordmark.',
+  caps:['Front view','Back view','Front logo detail','Back logo detail','Neck label detail','Fabric texture'],
+  imgs:['blk-front','blk-back','blk-logo','blk-backlogo','blk-label','blk-fabric'],
+  feat:['Grey arched back print','Grey chest wordmark','Woven Z neck label','Ribbed crew neck','Heavyweight cotton jersey']},
+ {id:'dept-tee-white',name:'Department Tee',colour:'White',hex:'#f4f4f2',price:699,tag:'New',
+  desc:'Boxy heavyweight tee in white with a navy arched ZYRO DEPT print across the back and a compact chest wordmark.',
+  caps:['Front view','Back view','Front logo detail','Back logo detail','Neck label detail','Fabric texture'],
+  imgs:['wht-front','wht-back','wht-logo','wht-backlogo','wht-label','wht-fabric'],
+  feat:['Navy arched back print','Navy chest wordmark','Woven Z neck label','Ribbed crew neck','Heavyweight cotton jersey']}
+];
+const SIZE_ROWS=[['S',56,68,24],['M',59,70,25],['L',62,72,26],['XL',65,74,27],['XXL',68,76,28]];
+const $=s=>document.querySelector(s);
+const rp=n=>'₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const src=k=>'img/'+k+'.jpg';
+const card=p=>`<a class="card" href="#product-${p.id}"><div class="ph"><img src="${src(p.imgs[0])}" alt="${p.name} in ${p.colour}, front" loading="lazy"><img class="alt" src="${src(p.imgs[1])}" alt="" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="meta"><span>${p.name} — ${p.colour}</span><span class="price">${rp(p.price)}</span></div><div class="dots"><i style="background:${p.hex}"></i></div></a>`;
+
+$('#homeGrid').innerHTML=PRODUCTS.map(card).join('');
+$('#sizeRows').innerHTML=SIZE_ROWS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} cm</td><td>${r[2]} cm</td><td>${r[3]} cm</td></tr>`).join('');
+
+/* Shop filter */
+let filter='All';
+const cols=['All',...new Set(PRODUCTS.map(p=>p.colour))];
+const drawShop=()=>{
+  $('#filters').innerHTML=cols.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===filter}">${c}</button>`).join('');
+  $('#shopGrid').innerHTML=PRODUCTS.filter(p=>filter==='All'||p.colour===filter).map(card).join('');
+};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;filter=b.dataset.c;try{localStorage.setItem('zyroFilter',filter)}catch(_){}drawShop()});
+try{const f=localStorage.getItem('zyroFilter');if(f&&cols.includes(f))filter=f}catch(_){}
+drawShop();
+
+/* Product page */
+let size=null,idx=0;
+const gal=$('#gal');
+const go=i=>{const n=gal.children.length;idx=(i+n)%n;gal.scrollTo({left:idx*gal.clientWidth,behavior:'smooth'})};
+const mark=()=>[...$('#thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===idx));
+const showProduct=id=>{
+  const p=PRODUCTS.find(x=>x.id===id);if(!p){location.hash='shop';return false}
+  idx=0;size=null;
+  $('#crumb').textContent=`${p.name} — ${p.colour}`;
+  $('#pName').textContent=`${p.name} — ${p.colour}`;
+  $('#pPrice').textContent=rp(p.price);
+  $('#pDesc').textContent=p.desc;$('#pCol').textContent=p.colour;
+  gal.innerHTML=p.imgs.map((k,i)=>`<img src="${src(k)}" alt="${p.colour} tee, photo ${i+1} of ${p.imgs.length}">`).join('');
+  gal.scrollLeft=0;
+  $('#thumbs').innerHTML=p.imgs.map((k,i)=>`<button data-i="${i}" aria-label="Show photo ${i+1}" aria-current="${i===0}"><img src="${src(k)}" alt=""></button>`).join('');
+  $('#pSw').innerHTML=PRODUCTS.filter(x=>x.name===p.name).map(x=>`<a href="#product-${x.id}" style="background:${x.hex}" aria-label="${x.colour}" aria-current="${x.id===p.id}"></a>`).join('');
+  $('#pSizes').innerHTML=SIZES.map(s=>`<button data-s="${s}" aria-pressed="false">${s}</button>`).join('');
+  $('#pFeat').innerHTML=p.feat.map(f=>`<li>${f}</li>`).join('');
+  $('#related').innerHTML=PRODUCTS.filter(x=>x.id!==p.id).map(card).join('');
+  document.title=`${p.name} — ${p.colour} | ZYRO DEPT.`;
+  return true;
+};
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+$('#prev').addEventListener('click',()=>go(idx-1));$('#next').addEventListener('click',()=>go(idx+1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}});
+let st;gal.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{idx=Math.round(gal.scrollLeft/gal.clientWidth);mark()},80)});
+$('#pSizes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;size=b.dataset.s;[...$('#pSizes').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+
+/* Gallery + lightbox */
+let gFilter='All',lbList=[],lbI=0;
+const drawGallery=()=>{
+  $('#gFilters').innerHTML=cols.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===gFilter}">${c}</button>`).join('');
+  const ps=PRODUCTS.filter(p=>gFilter==='All'||p.colour===gFilter);
+  lbList=ps.flatMap(p=>p.imgs.map((k,i)=>({k,cap:`${p.colour} — ${p.caps[i]}`})));
+  let n=0;
+  $('#gSets').innerHTML=ps.map(p=>`<div class="gset"><h3><span>${p.name} — ${p.colour}</span><a class="price" href="#product-${p.id}" style="font-size:15px">${rp(p.price)} · View product</a></h3><div class="ggrid">${p.imgs.map((k,i)=>`<button class="gitem" data-g="${n++}" aria-label="Open ${p.colour} ${p.caps[i]}"><img src="${src(k)}" alt="${p.colour} tee, ${p.caps[i]}" loading="lazy"><span>${p.caps[i]}</span></button>`).join('')}</div></div>`).join('');
+};
+const lbShow=i=>{lbI=(i+lbList.length)%lbList.length;const it=lbList[lbI];$('#lbImg').src=src(it.k);$('#lbImg').alt=it.cap;$('#lbCap').textContent=`${it.cap}  (${lbI+1} / ${lbList.length})`};
+const lbOpen=i=>{lbShow(i);$('#lb').classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()};
+const lbClose=()=>{$('#lb').classList.remove('on');document.body.style.overflow=''};
+$('#gFilters').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;gFilter=b.dataset.c;drawGallery()});
+$('#gSets').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)lbOpen(+b.dataset.g)});
+$('#lbX').addEventListener('click',lbClose);$('#lbP').addEventListener('click',()=>lbShow(lbI-1));$('#lbN').addEventListener('click',()=>lbShow(lbI+1));
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key==='ArrowRight')lbShow(lbI+1)});
+drawGallery();
+
+/* Toast + coming-soon bag + newsletter */
+const toast=$('#toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+$('#bagBtn').addEventListener('click',()=>say('The bag opens with the online shop — coming soon.'));
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').textContent='Thanks — sign-ups will be connected when the shop launches. Nothing was sent yet.';e.target.reset()});
+
+/* Hash router */
+const route=()=>{
+  lbClose();
+  let h=location.hash.slice(1)||'home',v=h;
+  if(h.startsWith('product-')){v='product';if(!showProduct(h.slice(8)))return}
+  else document.title='ZYRO DEPT.';
+  if(!document.getElementById('v-'+v)){v='home';h='home'}
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(v==='product'?'shop':v)));
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
